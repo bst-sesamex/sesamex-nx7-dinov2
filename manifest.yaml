@@ -1,0 +1,49 @@
+schema: 1
+name: sesamex-nx7-dinov2
+chip: NX-7100-D032-L
+bstnnx: bst_ai_tools 2.2.0-a2000l (BSTNNX FP16)
+bsnnrt: BSNN 0.13 (board libbsnnrt v1.5.7)
+precision: f16
+input:
+  shape: [1, 3, 518, 518]
+  format: RGB/NCHW
+  dtype: FP16 runtime / FP32 ONNX
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+task:
+  description: self-supervised image feature extraction
+  outputs:
+    - name: cls_token
+      shape: [1, 384]
+    - name: patch_tokens
+      shape: [1, 1369, 384]
+  chip:
+    a2000l:
+      - variant: dinov2_vits14_518
+        benchmark_tool: /userdata/bsnn/app/bsnn_sambench
+        benchmark_config: "loop=100, parallel=4, compare=1, save-output=1"
+        fps_sampbench: 205.36
+        fps_sum: 207.58
+        serial_fps: 110.23
+        npu_run_ms: 4.817
+        bitmatch: PASS
+        files:
+          model_tgz:
+            path: model/a2000l/dinov2_vits14_518/dinov2_vits14_518.tgz
+            size: 53951001
+            sha256: 4f295545ded6e43dd6db18462ff3640286ee619741614fbd01d5c843973c4d17
+          onnx:
+            path: conversion/assets/onnx/dinov2_vits14_518.onnx
+            size: 88316033
+            sha256: 911d28c86b7a3d35ee289633b222757bc05ac5ed26cec317bea0acc4a8358afa
+          checkpoint:
+            path: conversion/assets/pt/dinov2_vits14_pretrain.pth
+            size: 88283115
+            sha256: b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9
+        validation:
+          same_input: compiler linear_input/linear_in_tid0.bin
+          cls_cosine_torch_board: 0.999618620
+          patch_cosine_torch_board: 0.999595097
+          cls_board_vs_golden_bitwise: true
+          patch_board_vs_golden_bitwise: true
+          source: evaluator/cpu_board_comparison/same_input_20261218/results.json

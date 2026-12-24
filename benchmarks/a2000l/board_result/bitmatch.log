@@ -1,0 +1,91 @@
+model count: 1
+soc: bst,thk 
+ModelID#0 meta: dinov2_vits14_518/metadata.bin (A2000/A2000L, 3 stages)
+config:
+  - loop count: 3
+  - parallel frame: 4 (of 8)
+  - priority: 0, non_block: 0, task_staging: 0
+  - warmup: 1, compare: 1, cosine: 0, per-frame compare: 0, save output: 1
+    save output dirpath: "./results/"
+[2026-10-15 22:05:40][I] n5.model: ================================================================================
+                          MODEL BASIC INFO REPORT
+================================================================================
+Generated: bstnnx-patriot-v0.0.17
+Model UID: 9ab87f63
+Runtime:   v1.5.7 2026-12-1 03:40:39
+--------------------------------------------------------------------------------
+ 
+[generation]
+├── name:                   dinov2_vits14_518
+├── target:                 TOMAHAWK
+├── with_rvv_nodes:         true
+├── with_dsp_nodes:         false
+├── input_tensor_num:       1
+├── output_tensor_num:      2
+└── interleave_witdh:       16
+ 
+[memory]
+├── memory type:            cma
+├── total_allocated:        0.12 GB
+├── immediate_buffer:       0.06 GB
+├── dag_storage:            0.53 MB
+├── weight_storage:         0.05 GB
+├── cluster_shmem_bytes[0]: 0.03 GB
+├── cluster_shmem_bytes[1]: 0.00 MB
+├── internal_buffer:        9.46 MB
+├── peak_usage:             0.12 GB
+└── allocator_backend:      bstnpu
+ 
+[io_infos]
+├── input_tensor_list: [00] input  (0x1890d8 Bytes)
+├── output_tensor_list:[00] cls_token  (0x300 Bytes)
+|                      [01] patch_tokens  (0x100b00 Bytes)
+└── total_iotensor_count:   3
+ 
+================================================================================
+                             END OF MODEL REPORT
+================================================================================
+  - inp: "dinov2_vits14_518/linear_input", ref: "dinov2_vits14_518/linear_output"
+  - tensors: 1 in, 2 out, 0 internal
+ModelID#0: so v1.5.7-0-g640c56fe, ko bstnpu-v1.1.4, fw master-v1.3.3
+ModelID#0: net batch 1, tasks 1, internal size 69206016
+  in[0] id 0, index 0, name input, tensor , dtype FP16, ctype DEFAULT, dorder NCHW, dims [1,3,518,518], pitches [1,3,518,518], size 1609944, batch 1, align 1609944, offset 0, task 0, tiled
+  out[0] id 1, index 0, name cls_token, tensor , dtype FP16, ctype DEFAULT, dorder NCHW, dims [1,1,1,384], pitches [1,1,1,384], size 768, batch 1, align 768, offset 0, task 0, tiled
+  out[1] id 2, index 1, name patch_tokens, tensor , dtype FP16, ctype DEFAULT, dorder NCHW, dims [1,1,1369,384], pitches [1,1,1369,384], size 1051392, batch 1, align 1051392, offset 0, task 0, tiled
+ModelID#0: warmup done
+ModelID#0: frame 0 done, 9.124 ms (pre 1.104, run 4.857, post 3.163, wait 0.000, core 0)
+ModelID#0: frame 1 done, 8.872 ms (pre 1.022, run 4.830, post 3.020, wait 0.000, core 0)
+ModelID#0: frame 2 done, 8.941 ms (pre 1.035, run 4.815, post 3.091, wait 0.000, core 0)
+
+elapse time = 14.50ms
+IPS = 206.87, FPS = 206.87
+ModelID#0: business success and bit-exact match!
+
+================================================ BSNN Benchmark Summary ================================================
+ID  Model                                         Batch  Frames   Elapse(ms)    Wall(ms)         FPS         IPS    Busy
+------------------------------------------------------------------------------------------------------------------------
+0   dinov2_vits14_518/metadata.bin                    1       3        14.50       19.20      206.87      206.87  75.54%
+------------------------------------------------------------------------------------------------------------------------
+ID  Model (per-frame ms)                                  pre         run        post       flush      flushN       wait
+                                                        invld      invldN       other         min         avg        max
+------------------------------------------------------------------------------------------------------------------------
+0   dinov2_vits14_518/metadata.bin                      1.054       4.834       3.091       0.000       0.283      0.000
+                                                        0.000       0.042       0.000       8.872       8.979      9.124
+------------------------------------------------------------------------------------------------------------------------
+ID  Model                                           dag    engine  time(ms/frame)
+---------------------------------------------------------------------------------
+0   dinov2_vits14_518/metadata.bin                    0       NPU           4.834
+---------------------------------------------------------------------------------
+models 1   ok 1   failed 0   |   frames 3   images 3   |   system wall 0.019s
+------------------------------------------------------------------------------------------------------------------------
+                  IPS         FPS
+SYSTEM         156.27      156.27
+SERIAL         107.48      107.48
+SUM            206.87      206.87
+OVERLAP          1.45
+------------------------------------------------------------------------------------------------------------------------
+SYSTEM   frames and images per second over the whole run
+SUM      the models' own numbers added up, each over its own time, so larger than SYSTEM when the models overlap
+SERIAL   the same, over the time every frame of that model held a worker instead of the chip's own time -- what the run would come to if nothing overlapped
+OVERLAP  every frame's stage time / system wall -- 1.00 = the stages ran one at a time, N.00 = N of them busy at once
+========================================================================================================================

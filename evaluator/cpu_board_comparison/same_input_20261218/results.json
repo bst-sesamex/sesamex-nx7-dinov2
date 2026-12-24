@@ -1,0 +1,213 @@
+{
+  "provenance": {
+    "experiment": "DINOv2 ViT-S/14 same linear input CPU-board comparison",
+    "input_source": "/wh-barn2/alex.xin/RSD/models/24_dinov2_a2000l/a2000l_2.2.0_compile_20261217/dinov2_vits14_518/Result_dir_static_b1_tp_ss/dinov2_vits14_518/linear_input/linear_in_tid0.bin",
+    "input_source_sha256": "036d1089a548d5577ec4783fe04a6c094a86534a388b5517abf05cf05909d6a4",
+    "input_used": "/wh-barn2/alex.xin/RSD/models/24_dinov2_a2000l/a2000l_2.2.0_compile_20261217/dinov2_vits14_518/cpu_board_comparison/same_input_20261218/input_fp16.bin",
+    "checkpoint": "/wh-barn2/alex.xin/RSD/models/24_dinov2_a2000l/weights/dinov2_vits14_pretrain.pth",
+    "checkpoint_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+    "onnx": "/wh-barn2/alex.xin/RSD/models/24_dinov2_a2000l/a2000l_2.2.0_compile_20261217/source_onnx/dinov2_vits14_518.onnx",
+    "onnx_sha256": "911d28c86b7a3d35ee289633b222757bc05ac5ed26cec317bea0acc4a8358afa",
+    "board_result_dir": "/wh-barn2/alex.xin/RSD/models/24_dinov2_a2000l/a2000l_2.2.0_compile_20261217/dinov2_vits14_518/board_result",
+    "board_cls": "/wh-barn2/alex.xin/RSD/models/24_dinov2_a2000l/a2000l_2.2.0_compile_20261217/dinov2_vits14_518/board_result/linear_out_tid0.brd_infer.bin",
+    "board_patch": "/wh-barn2/alex.xin/RSD/models/24_dinov2_a2000l/a2000l_2.2.0_compile_20261217/dinov2_vits14_518/board_result/linear_out_tid1.brd_infer.bin",
+    "board_cls_sha256": "640d08e0508264b9e0541171c535368cb48f5c7a9157ee561e6d89e73a94fbfd",
+    "board_patch_sha256": "a481422448cdc7faa271f46cedd11b4dce9d09658d304ce5a5545895fe81bd58",
+    "golden_cls_sha256": "640d08e0508264b9e0541171c535368cb48f5c7a9157ee561e6d89e73a94fbfd",
+    "golden_patch_sha256": "a481422448cdc7faa271f46cedd11b4dce9d09658d304ce5a5545895fe81bd58",
+    "input_shape": [
+      1,
+      3,
+      518,
+      518
+    ],
+    "input_dtype": "little-endian float16; cast to float32 for CPU models",
+    "outputs": {
+      "cls_token": {
+        "shape": [
+          1,
+          384
+        ],
+        "dtype": "FP16 board / FP32 CPU"
+      },
+      "patch_tokens": {
+        "shape": [
+          1,
+          1369,
+          384
+        ],
+        "dtype": "FP16 board / FP32 CPU"
+      }
+    },
+    "board_input_provenance": "board_result contains outputs only; bitmatch.log identifies the input as dinov2_vits14_518/linear_input and confirms bit-exact match against linear_output"
+  },
+  "board_vs_golden_bitwise": {
+    "cls_token": true,
+    "patch_tokens": true
+  },
+  "output_stats": {
+    "cls_token": {
+      "torch_fp32": {
+        "shape": [
+          1,
+          384
+        ],
+        "dtype_for_metrics": "float64",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "mean": 0.06758037169674935,
+        "std_ddof0": 2.569270819156436,
+        "min": -7.653833389282227,
+        "max": 8.096502304077148
+      },
+      "onnx_fp32": {
+        "shape": [
+          1,
+          384
+        ],
+        "dtype_for_metrics": "float64",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "mean": 0.0675802723999368,
+        "std_ddof0": 2.56927075749381,
+        "min": -7.653836250305176,
+        "max": 8.09650707244873
+      },
+      "board_fp16_cast_fp64": {
+        "shape": [
+          1,
+          384
+        ],
+        "dtype_for_metrics": "float64",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "mean": 0.06996454298496246,
+        "std_ddof0": 2.5654025045043087,
+        "min": -7.59765625,
+        "max": 8.1796875
+      }
+    },
+    "patch_tokens": {
+      "torch_fp32": {
+        "shape": [
+          1,
+          1369,
+          384
+        ],
+        "dtype_for_metrics": "float64",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "mean": 0.12071712990934776,
+        "std_ddof0": 2.7403187845713544,
+        "min": -19.60367774963379,
+        "max": 25.904434204101562
+      },
+      "onnx_fp32": {
+        "shape": [
+          1,
+          1369,
+          384
+        ],
+        "dtype_for_metrics": "float64",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "mean": 0.12071704684457478,
+        "std_ddof0": 2.74031894878695,
+        "min": -19.60367774963379,
+        "max": 25.904436111450195
+      },
+      "board_fp16_cast_fp64": {
+        "shape": [
+          1,
+          1369,
+          384
+        ],
+        "dtype_for_metrics": "float64",
+        "finite": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "mean": 0.12217093780609575,
+        "std_ddof0": 2.728184646229893,
+        "min": -19.453125,
+        "max": 25.921875
+      }
+    }
+  },
+  "comparisons": {
+    "cls_token": {
+      "torch_vs_onnx": {
+        "shape_equal": true,
+        "finite": true,
+        "cosine": 0.9999999999974288,
+        "mae": 4.544577071404395e-06,
+        "mse": 3.397276204489821e-11,
+        "rmse": 5.828615791497859e-06,
+        "max_abs": 2.002716064453125e-05,
+        "diff_mean": 9.929681255016476e-08,
+        "diff_std_ddof0": 5.827769915492168e-06
+      },
+      "torch_vs_board": {
+        "shape_equal": true,
+        "finite": true,
+        "cosine": 0.9996186199494626,
+        "mae": 0.056737238338124975,
+        "mse": 0.005045587211895372,
+        "rmse": 0.07103229696339104,
+        "max_abs": 0.21269643306732178,
+        "diff_mean": -0.0023841712882131105,
+        "diff_std_ddof0": 0.07099227379908205
+      },
+      "onnx_vs_board": {
+        "shape_equal": true,
+        "finite": true,
+        "cosine": 0.9996185970185159,
+        "mae": 0.0567391074388676,
+        "mse": 0.005045889099937202,
+        "rmse": 0.07103442193709471,
+        "max_abs": 0.21270394325256348,
+        "diff_mean": -0.0023842705850256607,
+        "diff_std_ddof0": 0.07099439663603448
+      }
+    },
+    "patch_tokens": {
+      "torch_vs_onnx": {
+        "shape_equal": true,
+        "finite": true,
+        "cosine": 0.9999999999971431,
+        "mae": 4.941746710837733e-06,
+        "mse": 4.302916621445256e-11,
+        "rmse": 6.559662050323367e-06,
+        "max_abs": 0.0001678466796875,
+        "diff_mean": 8.306477295308173e-08,
+        "diff_std_ddof0": 6.55913610606967e-06
+      },
+      "torch_vs_board": {
+        "shape_equal": true,
+        "finite": true,
+        "cosine": 0.9995950965742073,
+        "mae": 0.062003482340439744,
+        "mse": 0.006211525799907541,
+        "rmse": 0.07881323365975755,
+        "max_abs": 0.6488265991210938,
+        "diff_mean": -0.001453807896748019,
+        "diff_std_ddof0": 0.07879982387357788
+      },
+      "onnx_vs_board": {
+        "shape_equal": true,
+        "finite": true,
+        "cosine": 0.9995950941827704,
+        "mae": 0.06200373653396669,
+        "mse": 0.006211565850562318,
+        "rmse": 0.078813487745197,
+        "max_abs": 0.6488151550292969,
+        "diff_mean": -0.001453890961520972,
+        "diff_std_ddof0": 0.07880007646972387
+      }
+    }
+  }
+}

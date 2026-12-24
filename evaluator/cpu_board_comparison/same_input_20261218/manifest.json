@@ -1,0 +1,42 @@
+{
+  "experiment": "DINOv2 ViT-S/14 same linear input CPU-board comparison",
+  "input_source": "/wh-barn2/alex.xin/RSD/models/24_dinov2_a2000l/a2000l_2.2.0_compile_20261217/dinov2_vits14_518/Result_dir_static_b1_tp_ss/dinov2_vits14_518/linear_input/linear_in_tid0.bin",
+  "input_source_sha256": "036d1089a548d5577ec4783fe04a6c094a86534a388b5517abf05cf05909d6a4",
+  "input_used": "/wh-barn2/alex.xin/RSD/models/24_dinov2_a2000l/a2000l_2.2.0_compile_20261217/dinov2_vits14_518/cpu_board_comparison/same_input_20261218/input_fp16.bin",
+  "checkpoint": "/wh-barn2/alex.xin/RSD/models/24_dinov2_a2000l/weights/dinov2_vits14_pretrain.pth",
+  "checkpoint_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "onnx": "/wh-barn2/alex.xin/RSD/models/24_dinov2_a2000l/a2000l_2.2.0_compile_20261217/source_onnx/dinov2_vits14_518.onnx",
+  "onnx_sha256": "911d28c86b7a3d35ee289633b222757bc05ac5ed26cec317bea0acc4a8358afa",
+  "board_result_dir": "/wh-barn2/alex.xin/RSD/models/24_dinov2_a2000l/a2000l_2.2.0_compile_20261217/dinov2_vits14_518/board_result",
+  "board_cls": "/wh-barn2/alex.xin/RSD/models/24_dinov2_a2000l/a2000l_2.2.0_compile_20261217/dinov2_vits14_518/board_result/linear_out_tid0.brd_infer.bin",
+  "board_patch": "/wh-barn2/alex.xin/RSD/models/24_dinov2_a2000l/a2000l_2.2.0_compile_20261217/dinov2_vits14_518/board_result/linear_out_tid1.brd_infer.bin",
+  "board_cls_sha256": "640d08e0508264b9e0541171c535368cb48f5c7a9157ee561e6d89e73a94fbfd",
+  "board_patch_sha256": "a481422448cdc7faa271f46cedd11b4dce9d09658d304ce5a5545895fe81bd58",
+  "golden_cls_sha256": "640d08e0508264b9e0541171c535368cb48f5c7a9157ee561e6d89e73a94fbfd",
+  "golden_patch_sha256": "a481422448cdc7faa271f46cedd11b4dce9d09658d304ce5a5545895fe81bd58",
+  "input_shape": [
+    1,
+    3,
+    518,
+    518
+  ],
+  "input_dtype": "little-endian float16; cast to float32 for CPU models",
+  "outputs": {
+    "cls_token": {
+      "shape": [
+        1,
+        384
+      ],
+      "dtype": "FP16 board / FP32 CPU"
+    },
+    "patch_tokens": {
+      "shape": [
+        1,
+        1369,
+        384
+      ],
+      "dtype": "FP16 board / FP32 CPU"
+    }
+  },
+  "board_input_provenance": "board_result contains outputs only; bitmatch.log identifies the input as dinov2_vits14_518/linear_input and confirms bit-exact match against linear_output"
+}

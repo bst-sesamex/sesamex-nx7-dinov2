@@ -1,0 +1,9 @@
+DINOv2 ViT-S/14 conversion asset manifest
+
+file: pt/dinov2_vits14_pretrain.pth
+size: 88283115 bytes
+sha256: b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9
+
+file: onnx/dinov2_vits14_518.onnx
+size: 88316033 bytes
+sha256: 911d28c86b7a3d35ee289633b222757bc05ac5ed26cec317bea0acc4a8358afa
