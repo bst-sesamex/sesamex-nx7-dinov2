@@ -2,7 +2,7 @@
 
 # evaluator — 精度验证
 
-> 对 PyTorch CPU、ONNX Runtime CPU 与 NX-7100-D032-L 板端输出做逐 tensor 对比，指标为 MAE、MSE、RMSE、max_abs 和余弦相似度。
+> 对 PyTorch CPU、ONNX Runtime CPU 与 NX-7100-D032-M 板端输出做逐 tensor 对比，指标为 MAE、MSE、RMSE、max_abs 和余弦相似度。
 
 ## 验证标准
 

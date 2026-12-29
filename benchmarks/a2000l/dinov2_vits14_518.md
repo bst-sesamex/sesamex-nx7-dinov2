@@ -5,7 +5,7 @@
 | 项目 | 值 |
 |---|---|
 | 任务 | DINOv2 ViT-S/14 image feature extraction |
-| 芯片 | NX-7100-D032-L |
+| 芯片 | NX-7100-D032-M |
 | 精度 | FP16（BSTNNX `f16`） |
 | 输入 | `[1,3,518,518]` FP16/NCHW，batch 1 |
 | 输出 | `cls_token [1,384]`；`patch_tokens [1,1369,384]` |

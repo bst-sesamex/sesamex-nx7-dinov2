@@ -2,12 +2,12 @@ English | [简体中文](./README_cn.md)
 
 # sesamex-nx7-dinov2
 
-DINOv2 ViT-S/14 image feature extraction deployment project for BST **NX-7100-D032-L** — one BSTNNX FP16 package with C/C++ and Python single-JPEG board applications, Patch feature visualization, board benchmark records, and CPU/board numerical validation.
+DINOv2 ViT-S/14 image feature extraction deployment project for BST **NX-7100-D032-M** — one BSTNNX FP16 package with C/C++ and Python single-JPEG board applications, Patch feature visualization, board benchmark records, and CPU/board numerical validation.
 
 - **Purpose**: produce image-level `cls_token` and patch-level `patch_tokens` features for retrieval, classification, segmentation, and downstream tasks.
 - **Upstream**: Meta DINOv2, ViT-S/14 pretrained model.
 - **Toolchain**: `bst_ai_tools:2.2.0-a2000l` (`bst_run`, FP16 compile-only, `-salm=auto -tp -ss`).
-- **Cross-compilation environment**: `hanhai-sdk-manager-25-a2000l`, NX-7100-D032-L SDK, ARM AArch64.
+- **Cross-compilation environment**: `hanhai-sdk-manager-25-a2000l`, NX-7100-D032-M SDK, ARM AArch64.
 - **Board runtime**: `libbsnnrt v1.5.7` (BSNN 0.13 API), OpenCV 4.6.x, AArch64 Ubuntu board environment.
 
 ## 1. Model and parameters
@@ -18,14 +18,14 @@ DINOv2 ViT-S/14 image feature extraction deployment project for BST **NX-7100-D0
 | preprocessing | ImageNet mean=`[0.485,0.456,0.406]`, std=`[0.229,0.224,0.225]` |
 | outputs | `cls_token [1,384]`; `patch_tokens [1,1369,384]` |
 | feature grid | 37×37 patches, patch size 14 |
-| precision | ONNX FP32 export; NX-7100-D032-L FP16 compile/runtime |
+| precision | ONNX FP32 export; NX-7100-D032-M FP16 compile/runtime |
 | batch | 1 |
 
 > `patch_tokens` are dense patch features, not detection boxes or classification logits. The Patch visualization uses cosine similarity between each patch and the center patch; the CLS visualization is a 16×24 grid of 384 channels and has no image-space meaning.
 
 ## 2. Supported models & on-board FPS
 
-> Conditions: NX-7100-D032-L, pure inference, batch 1.
+> Conditions: NX-7100-D032-M, pure inference, batch 1.
 
 | model | FPS |
 |---|---:|
@@ -40,8 +40,8 @@ DINOv2 ViT-S/14 image feature extraction deployment project for BST **NX-7100-D0
 ├── use.md                                    directory guide
 ├── runtime_envs.md                           board/toolchain environment
 ├── manifest.yaml                             model, ONNX, checkpoint, package hashes
-├── conversion/                               ONNX inspection, export notes, NX-7100-D032-L compile
-├── model/a2000l/                             complete NX-7100-D032-L compiled package
+├── conversion/                               ONNX inspection, export notes, NX-7100-D032-M compile
+├── model/a2000l/                             complete NX-7100-D032-M compiled package
 ├── runtime/                                  C/C++ and Python single-JPEG applications
 ├── evaluator/                                CPU/ONNX/board validation and app results
 ├── benchmarks/                               board FPS and benchmark records
@@ -65,7 +65,7 @@ The export script runs ONNX simplification and ONNX Runtime CPU validation. The 
 
 ## 5. Compile
 
-> Pipeline: compile ONNX to BSTNNX FP16 inside the NX-7100-D032-L docker toolchain.
+> Pipeline: compile ONNX to BSTNNX FP16 inside the NX-7100-D032-M docker toolchain.
 
 ```bash
 cd conversion
@@ -86,7 +86,7 @@ bst_run -it=f16 -salm=auto -tp -ss --no-color
 
 ## 6. On-board test
 
-> Environment: NX-7100-D032-L, AArch64, `libbsnnrt v1.5.7`, OpenCV 4.6.x.
+> Environment: NX-7100-D032-M, AArch64, `libbsnnrt v1.5.7`, OpenCV 4.6.x.
 
 ```bash
 MODEL_DIR=model/a2000l/dinov2_vits14_518

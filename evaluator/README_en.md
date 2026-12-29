@@ -2,7 +2,7 @@ English | [简体中文](./README.md)
 
 # evaluator — Numerical validation
 
-> Compares PyTorch CPU, ONNX Runtime CPU, and NX-7100-D032-L board outputs tensor by tensor using MAE, MSE, RMSE, max_abs, and cosine similarity.
+> Compares PyTorch CPU, ONNX Runtime CPU, and NX-7100-D032-M board outputs tensor by tensor using MAE, MSE, RMSE, max_abs, and cosine similarity.
 
 ## Standard
 

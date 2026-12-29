@@ -2,12 +2,12 @@
 
 # sesamex-nx7-dinov2
 
-DINOv2 ViT-S/14 特征提取模型在 BST **NX-7100-D032-L** 上的部署工程 —— 1 个 BSTNNX FP16 编译包，包含 C++/C 与 Python 板端单帧 JPG App、Patch 特征图可视化、板端 benchmark 和 CPU/板端数值验证。
+DINOv2 ViT-S/14 特征提取模型在 BST **NX-7100-D032-M** 上的部署工程 —— 1 个 BSTNNX FP16 编译包，包含 C++/C 与 Python 板端单帧 JPG App、Patch 特征图可视化、板端 benchmark 和 CPU/板端数值验证。
 
 - **用途**：输出图像级 `cls_token` 和 patch 级 `patch_tokens` 特征，供检索、分类、分割或其他下游任务使用。
 - **上游**：Meta DINOv2，ViT-S/14 预训练模型。
 - **工具链**：`bst_ai_tools:2.2.0-a2000l`（`bst_run`，FP16 compile-only，`-salm=auto -tp -ss`）。
-- **交叉编译环境**：`hanhai-sdk-manager-25-a2000l`，NX-7100-D032-L SDK，ARM AArch64。
+- **交叉编译环境**：`hanhai-sdk-manager-25-a2000l`，NX-7100-D032-M SDK，ARM AArch64。
 - **板端 runtime**：`libbsnnrt v1.5.7`（BSNN 0.13 API），OpenCV 4.6.x，AArch64 Ubuntu 板端环境。
 
 ## 1. 模型与参数
@@ -18,14 +18,14 @@ DINOv2 ViT-S/14 特征提取模型在 BST **NX-7100-D032-L** 上的部署工程 
 | 预处理 | ImageNet mean=`[0.485,0.456,0.406]`，std=`[0.229,0.224,0.225]` |
 | 输出 | `cls_token [1,384]`；`patch_tokens [1,1369,384]` |
 | 特征网格 | 37×37 patch，patch size=14 |
-| 精度 | ONNX FP32 导出；NX-7100-D032-L 编译/板端 FP16 |
+| 精度 | ONNX FP32 导出；NX-7100-D032-M 编译/板端 FP16 |
 | batch | 1 |
 
 > `patch_tokens` 是稠密 patch 特征，不是检测框或分类 logits。Patch 可视化使用每个 patch 与中心 patch 的 cosine similarity；CLS 可视化是 384 通道的 16×24 网格，不具有图像空间语义。
 
 ## 2. 支持的模型与板端 FPS
 
-> 测试条件：NX-7100-D032-L，纯推理，batch 1。
+> 测试条件：NX-7100-D032-M，纯推理，batch 1。
 
 | 模型 | FPS |
 |---|---:|
@@ -39,8 +39,8 @@ DINOv2 ViT-S/14 特征提取模型在 BST **NX-7100-D032-L** 上的部署工程 
 ├── use.md                                    目录用途速览
 ├── runtime_envs.md                           板端/工具链版本记录
 ├── manifest.yaml                             模型、ONNX、checkpoint、部署包 SHA256 索引
-├── conversion/                               ONNX 检查、导出说明、NX-7100-D032-L 编译说明
-├── model/a2000l/                             NX-7100-D032-L 完整编译产物包
+├── conversion/                               ONNX 检查、导出说明、NX-7100-D032-M 编译说明
+├── model/a2000l/                             NX-7100-D032-M 完整编译产物包
 ├── runtime/                                  C/C++ 与 Python 板端单帧 App 说明
 ├── evaluator/                                CPU/ONNX/板端数值验证与 App 结果
 ├── benchmarks/                               板端 FPS、perf 和 bitmatch 结果
@@ -64,7 +64,7 @@ python3 export_dinov2_vits14_onnx.py \\
 
 ## 5. 模型编译
 
-> 流程：ONNX 编译为 BSTNNX FP16；在 x86 主机上通过 NX-7100-D032-L docker 工具链执行。
+> 流程：ONNX 编译为 BSTNNX FP16；在 x86 主机上通过 NX-7100-D032-M docker 工具链执行。
 
 ```bash
 cd conversion
@@ -85,7 +85,7 @@ bst_run -it=f16 -salm=auto -tp -ss --no-color
 
 ## 6. 板端测试
 
-> 测试环境：NX-7100-D032-L，AArch64，`libbsnnrt v1.5.7`，OpenCV 4.6.x。
+> 测试环境：NX-7100-D032-M，AArch64，`libbsnnrt v1.5.7`，OpenCV 4.6.x。
 
 ```bash
 MODEL_DIR=model/a2000l/dinov2_vits14_518

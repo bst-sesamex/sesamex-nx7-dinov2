@@ -3,11 +3,11 @@
 # use — 目录说明
 
 1. `model/`
-   - NX-7100-D032-L BSTNNX FP16 编译产物，当前包含 `dinov2_vits14_518`。
+   - NX-7100-D032-M BSTNNX FP16 编译产物，当前包含 `dinov2_vits14_518`。
 2. `runtime/`
    - 板端部署工程：`cpp/` 为 OpenCV + BSNN C/C++ App，`python/` 为 ctypes 直调 `libbsnnrt` 的 Python App。
 3. `conversion/`
-   - ONNX 检查、DINOv2 导出说明和 NX-7100-D032-L 编译入口。
+   - ONNX 检查、DINOv2 导出说明和 NX-7100-D032-M 编译入口。
 4. `evaluator/`
    - PyTorch CPU、ONNX CPU、板端输出的 cosine/MAE/MSE/RMSE/max_abs 比较，以及 C/Python App 结果。
 5. `benchmarks/`

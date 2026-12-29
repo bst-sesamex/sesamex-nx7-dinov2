@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproducible NX-7100-D032-L 2.2.0 FP16 compile-only workflow for DINOv2 ViT-S/14.
+# Reproducible NX-7100-D032-M 2.2.0 FP16 compile-only workflow for DINOv2 ViT-S/14.
 # -tp enables CPU fallback for unsupported operators; -ss skips simulation.
 set -euo pipefail
 

@@ -5,7 +5,7 @@ English | [简体中文](./dinov2_vits14_518.md)
 | item | value |
 |---|---|
 | task | DINOv2 ViT-S/14 image feature extraction |
-| chip | NX-7100-D032-L |
+| chip | NX-7100-D032-M |
 | precision | FP16 (BSTNNX `f16`) |
 | input | FP16/NCHW `[1,3,518,518]`, batch 1 |
 | outputs | `cls_token [1,384]`; `patch_tokens [1,1369,384]` |

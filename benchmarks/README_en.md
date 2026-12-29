@@ -2,7 +2,7 @@ English | [简体中文](./README.md)
 
 # benchmarks — On-board FPS results
 
-> DINOv2 ViT-S/14 benchmark on NX-7100-D032-L.
+> DINOv2 ViT-S/14 benchmark on NX-7100-D032-M.
 
 ## Results
 

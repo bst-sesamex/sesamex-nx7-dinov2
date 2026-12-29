@@ -6,7 +6,7 @@ English | [简体中文](./runtime_envs.md)
 
 ```
 libbsnnrt: v1.5.7 (2026-12-1) — BSNN runtime 0.13 API
-chip: BST NX-7100-D032-L, aarch64
+chip: BST NX-7100-D032-M, aarch64
 OS: Ubuntu 24.04 aarch64
 OpenCV: 4.6.x
 benchmark: /userdata/bsnn/app/bsnn_sambench
@@ -28,9 +28,9 @@ simulation: skipped
 ## Export and application environment
 
 ```
-NX-7100-D032-L application image: hanhai-sdk-manager:25-a2000l
+NX-7100-D032-M application image: hanhai-sdk-manager:25-a2000l
 Application container: hanhai-sdk-manager-25-a2000l
-SDK: NX-7100-D032-L SDK with environment-setup-sdk
+SDK: NX-7100-D032-M SDK with environment-setup-sdk
 C/C++ target: ARM AArch64
 CPU reference: hugsim-RoMaV2 / qwen3vl environment
 PyTorch: 2.6.0

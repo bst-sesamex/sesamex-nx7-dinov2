@@ -5,11 +5,11 @@
 | 脚本/资料 | 用途 |
 |---|---|
 | `check_onnx.sh` | 检查 ONNX 模型结构、输入输出和算子 |
-| `compile_dinov2_vits14.sh` | NX-7100-D032-L FP16 编译工作流；执行前配置 `ROOT` |
+| `compile_dinov2_vits14.sh` | NX-7100-D032-M FP16 编译工作流；执行前配置 `ROOT` |
 | `package_board_runtime.sh` | 生成 runtime 风格板端部署包 |
 | `run_c.sh` | 运行 C/C++ 单帧 JPG App |
 | `run_python.sh` | 运行 Python 单帧 JPG App |
-| `board_package_20261217_runtime.tar.gz` | 已生成的 NX-7100-D032-L 板端部署包 |
+| `board_package_20261217_runtime.tar.gz` | 已生成的 NX-7100-D032-M 板端部署包 |
 
 典型流程：
 

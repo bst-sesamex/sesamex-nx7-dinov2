@@ -2,7 +2,7 @@ English | [简体中文](./README.md)
 
 # conversion — Model compilation
 
-> Pipeline: export a fixed-shape DINOv2 ViT-S/14 ONNX from the checkpoint and source package, then compile it to BSTNNX FP16 for **NX-7100-D032-L**.
+> Pipeline: export a fixed-shape DINOv2 ViT-S/14 ONNX from the checkpoint and source package, then compile it to BSTNNX FP16 for **NX-7100-D032-M**.
 
 ```text
 checkpoint + official DINOv2 source package
@@ -21,7 +21,7 @@ git clone https://github.com/facebookresearch/dinov2.git source
 | `export_dinov2_vits14_onnx.py` | DINOv2 ONNX export, simplification, and ONNX Runtime CPU validation |
 | `assets/pt/` | DINOv2 ViT-S/14 checkpoint |
 | `assets/onnx/` | prepared static ONNX |
-| `compile.sh` | NX-7100-D032-L FP16 compile workflow template; configure `ROOT` before execution |
+| `compile.sh` | NX-7100-D032-M FP16 compile workflow template; configure `ROOT` before execution |
 | `../tools/check_onnx.sh` | original ONNX checker script; use the portable command below for this layout |
 
 ## Usage
@@ -56,7 +56,7 @@ print("operators:", sorted(collections.Counter(n.op_type for n in m.graph.node).
 
 ### 4. Compile
 
-`compile.sh` is the NX-7100-D032-L compile workflow template. Set its `ROOT` value to the compile workspace before running it:
+`compile.sh` is the NX-7100-D032-M compile workflow template. Set its `ROOT` value to the compile workspace before running it:
 
 ```bash
 bash compile.sh

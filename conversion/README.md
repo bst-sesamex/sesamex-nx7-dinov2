@@ -2,7 +2,7 @@
 
 # conversion — 模型编译
 
-> 流程：DINOv2 ViT-S/14 checkpoint 和 source package 导出固定 shape ONNX，再经 docker 工具链编译为 BSTNNX FP16，目标芯片 **NX-7100-D032-L**。
+> 流程：DINOv2 ViT-S/14 checkpoint 和 source package 导出固定 shape ONNX，再经 docker 工具链编译为 BSTNNX FP16，目标芯片 **NX-7100-D032-M**。
 
 ```text
 checkpoint + official DINOv2 source package
@@ -21,7 +21,7 @@ git clone https://github.com/facebookresearch/dinov2.git source
 | `export_dinov2_vits14_onnx.py` | DINOv2 ONNX 导出、simplify 和 ONNX Runtime CPU 校验 |
 | `assets/pt/` | DINOv2 ViT-S/14 checkpoint |
 | `assets/onnx/` | 已生成的静态 ONNX |
-| `compile.sh` | NX-7100-D032-L FP16 编译工作流模板；执行前需要配置 `ROOT` |
+| `compile.sh` | NX-7100-D032-M FP16 编译工作流模板；执行前需要配置 `ROOT` |
 | `../tools/check_onnx.sh` | 原始 checker 脚本；当前脚本含源工作区路径，不能直接作为可移植命令使用 |
 
 ## 使用方法
@@ -60,7 +60,7 @@ print("operators:", sorted(collections.Counter(n.op_type for n in m.graph.node).
 
 ### 4. 编译
 
-`compile.sh` 是原始 NX-7100-D032-L 编译工作流模板，当前文件中的 `ROOT=/<user_define_path>` 需要在执行前替换为实际编译工作区；不能直接按未配置状态执行：
+`compile.sh` 是原始 NX-7100-D032-M 编译工作流模板，当前文件中的 `ROOT=/<user_define_path>` 需要在执行前替换为实际编译工作区；不能直接按未配置状态执行：
 
 ```bash
 bash compile.sh

@@ -2,7 +2,7 @@ English | [简体中文](./README.md)
 
 # runtime — On-board demos
 
-> Target chip **NX-7100-D032-L**. C/C++ and Python share the same DINOv2 ViT-S/14 model package.
+> Target chip **NX-7100-D032-M**. C/C++ and Python share the same DINOv2 ViT-S/14 model package.
 
 | directory | description |
 |---|---|

@@ -5,11 +5,11 @@ English | [简体中文](./README.md)
 | script/artifact | purpose |
 |---|---|
 | `check_onnx.sh` | check ONNX structure, inputs/outputs, and operators |
-| `compile_dinov2_vits14.sh` | NX-7100-D032-L FP16 compile workflow; configure `ROOT` before execution |
+| `compile_dinov2_vits14.sh` | NX-7100-D032-M FP16 compile workflow; configure `ROOT` before execution |
 | `package_board_runtime.sh` | build the runtime-style board package |
 | `run_c.sh` | run the C/C++ single-JPEG application |
 | `run_python.sh` | run the Python single-JPEG application |
-| `board_package_20261217_runtime.tar.gz` | generated NX-7100-D032-L deployment package |
+| `board_package_20261217_runtime.tar.gz` | generated NX-7100-D032-M deployment package |
 
 Typical flow:
 
